@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Login</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23163a70'/><text x='50' y='64' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>E</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page">
+
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>EduConnect</h1>
+            <p>Smart Academic Management Portal</p>
+        </div>
+    </header>
+
+    <main class="login-main">
+        <div class="login-intro">
+            <h2>Welcome to EduConnect</h2>
+            <p class="subtitle">Choose your portal to continue</p>
+        </div>
+
+        <div class="login-container">
+
+            <!-- Student Login -->
+            <section class="login-card" aria-labelledby="student-login-heading">
+                <span class="role-badge">Student Portal</span>
+                <h3 id="student-login-heading">Student Login</h3>
+                <p class="card-description">Access your profile, attendance, notes, marks, and assignments.</p>
+
+                <form novalidate>
+                    <label for="student-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="student-email"
+                        placeholder="e.g. aarav.sharma@educonnect.edu"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="student-password">Password</label>
+                    <input
+                        type="password"
+                        id="student-password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <p id="student-login-feedback" class="feedback-banner" role="alert" hidden></p>
+
+                    <button type="submit" id="student-login-btn" class="btn btn-primary">
+                        Student Login
+                    </button>
+                </form>
+            </section>
+
+            <!-- Admin Login -->
+            <section class="login-card" aria-labelledby="admin-login-heading">
+                <span class="role-badge role-badge-admin">Faculty / Admin</span>
+                <h3 id="admin-login-heading">Admin Login</h3>
+                <p class="card-description">Manage students, notes, marks, and assignments.</p>
+
+                <form novalidate>
+                    <label for="admin-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="admin-email"
+                        placeholder="e.g. admin@educonnect.edu"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="admin-password">Password</label>
+                    <input
+                        type="password"
+                        id="admin-password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <p id="admin-login-feedback" class="feedback-banner" role="alert" hidden></p>
+
+                    <button type="submit" id="admin-login-btn" class="btn btn-primary">
+                        Admin Login
+                    </button>
+                </form>
+            </section>
+
+        </div>
+
+        <p class="demo-notice" id="js-output">
+            Frontend prototype ready (uses browser localStorage for demo data).
+        </p>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 EduConnect. Smart Academic Management Portal (Frontend Prototype).</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

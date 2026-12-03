@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Student Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23163a70'/><text x='50' y='64' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>E</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="dashboard-sidebar" aria-label="Student Navigation">
+            <div class="sidebar-brand">
+                <h2>EduConnect</h2>
+                <span class="sidebar-role">Student Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#section-overview" class="sidebar-link is-active">Overview</a>
+                <a href="#section-profile" class="sidebar-link">Student Profile</a>
+                <a href="#section-attendance" class="sidebar-link">Attendance</a>
+                <a href="#section-subjects" class="sidebar-link">My Subjects</a>
+                <a href="#section-notes" class="sidebar-link">My Notes</a>
+                <a href="#section-marks" class="sidebar-link">My Marks</a>
+                <a href="#section-assignments" class="sidebar-link">My Assignments</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="admin-dashboard.html" class="sidebar-secondary-link">Open Admin Portal</a>
+                <button type="button" class="btn btn-outline-light" data-action="logout">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-content-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+                    <div>
+                        <h1 id="student-welcome-heading">Welcome, Student!</h1>
+                        <p class="topbar-subtitle">Your academic overview and coursework</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-pill" id="student-session-label">Student</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="logout">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <!-- Overview Stats -->
+                <section id="section-overview" class="stats-grid" aria-label="Academic Summary">
+                    <article class="stat-card">
+                        <span class="stat-label">Subjects Enrolled</span>
+                        <strong class="stat-value" id="stat-subjects">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Overall Attendance</span>
+                        <strong class="stat-value" id="stat-attendance">0%</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Average Marks</span>
+                        <strong class="stat-value" id="stat-average-marks">0%</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Pending Assignments</span>
+                        <strong class="stat-value" id="stat-pending-assignments">0</strong>
+                    </article>
+                </section>
+
+                <!-- Student Profile -->
+                <section id="section-profile" class="dashboard-card profile-section">
+                    <div class="card-header">
+                        <h3>Student Profile</h3>
+                        <div class="profile-switcher">
+                            <label for="profile-student-select" class="sr-only">Switch demo student profile</label>
+                            <select id="profile-student-select" class="filter-select" aria-label="Select enrolled student profile">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="profile-layout">
+                        <div class="profile-avatar" id="profile-avatar" aria-hidden="true">AS</div>
+                        <div class="profile-details-grid">
+                            <div class="profile-field">
+                                <span class="profile-label">Student Name</span>
+                                <strong class="profile-value" id="profile-name">-</strong>
+                            </div>
+                            <div class="profile-field">
+                                <span class="profile-label">Email Address</span>
+                                <strong class="profile-value" id="profile-email">-</strong>
+                            </div>
+                            <div class="profile-field">
+                                <span class="profile-label">USN / Student ID</span>
+                                <strong class="profile-value" id="profile-usn">-</strong>
+                            </div>
+                            <div class="profile-field">
+                                <span class="profile-label">Department</span>
+                                <strong class="profile-value" id="profile-department">-</strong>
+                            </div>
+                            <div class="profile-field">
+                                <span class="profile-label">Semester</span>
+                                <strong class="profile-value" id="profile-semester">-</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="dashboard-grid">
+                    <!-- Attendance -->
+                    <section id="section-attendance" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Attendance</h3>
+                            <span class="card-badge" id="attendance-summary-badge">Overall: 0%</span>
+                        </div>
+                        <div id="attendance-list" class="records-container"></div>
+                    </section>
+
+                    <!-- My Subjects -->
+                    <section id="section-subjects" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>My Subjects</h3>
+                            <span class="card-badge" id="subjects-count-badge">0 Subjects</span>
+                        </div>
+                        <div id="subject-list" class="records-container"></div>
+                    </section>
+
+                    <!-- My Notes -->
+                    <section id="section-notes" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>My Notes</h3>
+                            <span class="card-badge">Study Material</span>
+                        </div>
+
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="search-student-notes"
+                                class="search-input"
+                                placeholder="Search notes by subject..."
+                                aria-label="Search notes by subject"
+                            >
+                        </div>
+
+                        <p id="student-notes-feedback" class="feedback-banner" role="status" hidden></p>
+                        <div id="notes-list" class="records-container"></div>
+                    </section>
+
+                    <!-- My Marks -->
+                    <section id="section-marks" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>My Marks</h3>
+                            <span class="card-badge">Results</span>
+                        </div>
+                        <div id="marks-list" class="records-container"></div>
+                    </section>
+
+                    <!-- My Assignments -->
+                    <section id="section-assignments" class="dashboard-card dashboard-card-wide">
+                        <div class="card-header">
+                            <h3>My Assignments</h3>
+                            <span class="card-badge">Submissions</span>
+                        </div>
+
+                        <div class="toolbar toolbar-split">
+                            <input
+                                type="search"
+                                id="search-student-assignments"
+                                class="search-input"
+                                placeholder="Search assignments by title or subject..."
+                                aria-label="Search assignments by title or subject"
+                            >
+                            <select
+                                id="filter-student-assignments"
+                                class="filter-select"
+                                aria-label="Filter assignments by status"
+                            >
+                                <option value="All">All Assignments</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Submitted">Submitted</option>
+                            </select>
+                        </div>
+
+                        <p id="student-assignments-feedback" class="feedback-banner" role="status" hidden></p>
+                        <div id="assignments-list" class="records-container"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/student-dashboard.js"></script>
+</body>
+
+</html>

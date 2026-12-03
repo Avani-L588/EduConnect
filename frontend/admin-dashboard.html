@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect - Admin Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23163a70'/><text x='50' y='64' font-size='52' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'>E</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="dashboard-sidebar" aria-label="Admin Navigation">
+            <div class="sidebar-brand">
+                <h2>EduConnect</h2>
+                <span class="sidebar-role">Admin Portal</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#section-overview" class="sidebar-link is-active">Overview</a>
+                <a href="#section-students" class="sidebar-link">Manage Students</a>
+                <a href="#section-notes" class="sidebar-link">Upload Notes</a>
+                <a href="#section-marks" class="sidebar-link">Manage Marks</a>
+                <a href="#section-assignments" class="sidebar-link">Manage Assignments</a>
+                <a href="#section-attendance" class="sidebar-link">Manage Attendance</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="student-dashboard.html" class="sidebar-secondary-link">View Student Portal</a>
+                <button type="button" class="btn btn-outline-light" data-action="logout">
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-content-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Toggle navigation menu"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+                    <div>
+                        <h1>Admin Dashboard</h1>
+                        <p class="topbar-subtitle">Manage students, notes, marks, and assignments</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <span class="user-pill" id="admin-session-label">Faculty Admin</span>
+                    <button type="button" class="btn btn-secondary btn-sm" data-action="logout">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-main">
+                <!-- Overview Stats -->
+                <section id="section-overview" class="stats-grid" aria-label="Portal Summary">
+                    <article class="stat-card">
+                        <span class="stat-label">Total Students</span>
+                        <strong class="stat-value" id="stat-students">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Uploaded Notes</span>
+                        <strong class="stat-value" id="stat-notes">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Marks Entries</span>
+                        <strong class="stat-value" id="stat-marks">0</strong>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Assignments</span>
+                        <strong class="stat-value" id="stat-assignments">0</strong>
+                    </article>
+                </section>
+
+                <div class="dashboard-grid">
+                    <!-- Manage Students -->
+                    <section id="section-students" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Manage Students</h3>
+                            <span class="card-badge">Directory</span>
+                        </div>
+
+                        <form id="add-student-form" class="card-form" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="student-name">Student Name *</label>
+                                    <input
+                                        type="text"
+                                        id="student-name"
+                                        placeholder="Enter student name"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-student-email">Student Email *</label>
+                                    <input
+                                        type="email"
+                                        id="new-student-email"
+                                        placeholder="Enter student email"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-usn">USN / ID (Optional)</label>
+                                    <input
+                                        type="text"
+                                        id="student-usn"
+                                        placeholder="e.g. 1EC23CS004"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-dept">Department (Optional)</label>
+                                    <input
+                                        type="text"
+                                        id="student-dept"
+                                        placeholder="e.g. Computer Science & Engineering"
+                                    >
+                                </div>
+                            </div>
+
+                            <p id="student-feedback" class="feedback-banner" role="status" hidden></p>
+
+                            <button type="submit" id="add-student-btn" class="btn btn-primary">
+                                Add Student
+                            </button>
+                        </form>
+
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="search-students"
+                                class="search-input"
+                                placeholder="Search students by name or email..."
+                                aria-label="Search students by name or email"
+                            >
+                        </div>
+
+                        <div id="admin-student-list" class="records-container"></div>
+                    </section>
+
+                    <!-- Upload Notes -->
+                    <section id="section-notes" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Upload Notes</h3>
+                            <span class="card-badge">PDF Resources</span>
+                        </div>
+
+                        <form id="upload-note-form" class="card-form" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="note-subject">Subject Name *</label>
+                                    <input
+                                        type="text"
+                                        id="note-subject"
+                                        placeholder="Enter subject name"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="note-file">Select PDF File *</label>
+                                    <input
+                                        type="file"
+                                        id="note-file"
+                                        accept=".pdf,application/pdf"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <p id="notes-feedback" class="feedback-banner" role="status" hidden></p>
+
+                            <button type="submit" id="upload-note-btn" class="btn btn-primary">
+                                Add Notes
+                            </button>
+                        </form>
+
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="search-admin-notes"
+                                class="search-input"
+                                placeholder="Search notes by subject..."
+                                aria-label="Search notes by subject"
+                            >
+                        </div>
+
+                        <div id="admin-notes-list" class="records-container"></div>
+                    </section>
+
+                    <!-- Manage Marks -->
+                    <section id="section-marks" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Manage Marks</h3>
+                            <span class="card-badge">Assessments</span>
+                        </div>
+
+                        <form id="add-marks-form" class="card-form" novalidate>
+                            <div class="form-grid form-grid-3">
+                                <div class="form-group">
+                                    <label for="marks-student">Student Name *</label>
+                                    <input
+                                        type="text"
+                                        id="marks-student"
+                                        placeholder="Student name"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="marks-subject">Subject *</label>
+                                    <input
+                                        type="text"
+                                        id="marks-subject"
+                                        placeholder="Subject"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="marks-score">Marks (0–100) *</label>
+                                    <input
+                                        type="number"
+                                        id="marks-score"
+                                        placeholder="Marks (out of 100)"
+                                        min="0"
+                                        max="100"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <p id="marks-feedback" class="feedback-banner" role="status" hidden></p>
+
+                            <button type="submit" id="add-marks-btn" class="btn btn-primary">
+                                Add Marks
+                            </button>
+                        </form>
+
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="search-admin-marks"
+                                class="search-input"
+                                placeholder="Search marks by student or subject..."
+                                aria-label="Search marks by student or subject"
+                            >
+                        </div>
+
+                        <div id="admin-marks-list" class="records-container"></div>
+                    </section>
+
+                    <!-- Manage Assignments -->
+                    <section id="section-assignments" class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Manage Assignments</h3>
+                            <span class="card-badge">Coursework</span>
+                        </div>
+
+                        <form id="add-assignment-form" class="card-form" novalidate>
+                            <div class="form-grid form-grid-3">
+                                <div class="form-group">
+                                    <label for="assignment-title">Assignment Title *</label>
+                                    <input
+                                        type="text"
+                                        id="assignment-title"
+                                        placeholder="e.g. Binary Tree Traversal"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="assignment-subject">Subject *</label>
+                                    <input
+                                        type="text"
+                                        id="assignment-subject"
+                                        placeholder="e.g. Data Structures"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="assignment-deadline">Submission Deadline *</label>
+                                    <input
+                                        type="date"
+                                        id="assignment-deadline"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <p id="assignment-feedback" class="feedback-banner" role="status" hidden></p>
+
+                            <button type="submit" id="add-assignment-btn" class="btn btn-primary">
+                                Add Assignment
+                            </button>
+                        </form>
+
+                        <div class="toolbar toolbar-split">
+                            <input
+                                type="search"
+                                id="search-admin-assignments"
+                                class="search-input"
+                                placeholder="Search assignments by title or subject..."
+                                aria-label="Search assignments by title or subject"
+                            >
+                            <select
+                                id="filter-admin-assignments-status"
+                                class="filter-select"
+                                aria-label="Filter assignments by status"
+                            >
+                                <option value="All">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Submitted">Submitted</option>
+                            </select>
+                        </div>
+
+                        <div id="admin-assignments-list" class="records-container"></div>
+                    </section>
+
+                    <!-- Manage Attendance -->
+                    <section id="section-attendance" class="dashboard-card dashboard-card-wide">
+                        <div class="card-header">
+                            <h3>Manage Attendance</h3>
+                            <span class="card-badge">Attendance</span>
+                        </div>
+
+                        <form id="add-attendance-form" class="card-form" novalidate>
+                            <div class="form-grid form-grid-3">
+                                <div class="form-group">
+                                    <label for="attendance-subject">Subject *</label>
+                                    <input
+                                        type="text"
+                                        id="attendance-subject"
+                                        placeholder="e.g. Operating Systems"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="attendance-attended">Attended Classes *</label>
+                                    <input
+                                        type="number"
+                                        id="attendance-attended"
+                                        placeholder="e.g. 24"
+                                        min="0"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="attendance-total">Total Classes *</label>
+                                    <input
+                                        type="number"
+                                        id="attendance-total"
+                                        placeholder="e.g. 28"
+                                        min="0"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <p id="attendance-feedback" class="feedback-banner" role="status" hidden></p>
+
+                            <button type="submit" id="add-attendance-btn" class="btn btn-primary">
+                                Add Attendance
+                            </button>
+                        </form>
+
+                        <div class="toolbar">
+                            <input
+                                type="search"
+                                id="search-admin-attendance"
+                                class="search-input"
+                                placeholder="Search attendance by subject..."
+                                aria-label="Search attendance by subject"
+                            >
+                        </div>
+
+                        <div id="admin-attendance-list" class="records-container"></div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+
+</html>

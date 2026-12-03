@@ -1,0 +1,20 @@
+package com.educonnect.backend.dto;
+
+import com.educonnect.backend.entity.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+/**
+ * Login request payload sent by Student and Admin login forms.
+ */
+public record LoginRequest(
+        @NotBlank(message = "Email is required.")
+        @Email(message = "Please enter a valid email address.")
+        String email,
+
+        @NotBlank(message = "Password is required.")
+        String password,
+
+        Role role
+) {
+}
